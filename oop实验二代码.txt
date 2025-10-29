@@ -1,0 +1,214 @@
+/*#include <iostream>
+#include <iomanip>  // 用于设置输出格式（fixed、setprecision）
+#include <string>   // 用于string类型存储姓名
+
+using namespace std;
+
+// 学生信息结构体
+struct Student {
+    string name;       // 姓名
+    double chinese;    // 语文成绩
+    double math;       // 数学成绩
+    double english;    // 英语成绩
+    double average;    // 平均成绩
+};
+
+int main() {
+    int n;  // 学生人数
+    // 输入学生人数
+    cin >> n;
+
+    // 定义学生数组（存储n名学生信息）
+    Student *students = new Student[n];
+
+    // 读取每名学生的信息并计算平均成绩
+    for (int i = 0; i < n; i++) {
+        cin >> students[i].name
+            >> students[i].chinese
+            >> students[i].math
+            >> students[i].english;
+        // 计算平均分（三门成绩之和除以3）
+        students[i].average = (students[i].chinese + students[i].math + students[i].english) / 3;
+    }
+
+    // 设置输出格式：固定小数位，保留两位小数，左对齐（确保格式整齐）
+    cout << fixed << setprecision(2);
+    // 输出每名学生的完整信息
+    for (int i = 0; i < n; i++) {
+        // 姓名占10个字符宽度（左对齐），成绩占10个字符宽度（右对齐，确保小数点对齐）
+        cout << left << setw(10) << students[i].name
+            << right << setw(10) << students[i].chinese
+            << right << setw(10) << students[i].math
+            << right << setw(10) << students[i].english
+            << right << setw(10) << students[i].average;
+        // 平均分≥90时标注Excellent
+        if (students[i].average >= 90.0) {
+            cout << " Excellent";
+        }
+        cout << endl;
+    }
+
+    return 0;
+}*/
+/*#include <iostream>
+#include <cstring>  // 用于strlen函数（计算字符串长度）
+#include <cctype>   // 用于tolower函数（转换为小写字母，统一判断）
+
+using namespace std;
+
+/**
+ * 统计字符串中元音字母的个数
+ * @param p: 指向常量的指针（字符串首地址，确保字符串内容不被修改）
+ * @return: 元音字母个数
+ */
+/*int countVowels(const char* p) {
+    int count = 0;  // 元音字母计数器
+    // 遍历字符串（p指向当前字符，直到遇到字符串结束符'\0'）
+    while (*p != '\0') {
+        // 转换为小写字母，统一判断是否为元音
+        char ch = tolower(*p);
+        if (ch == 'a' || ch == 'e' || ch == 'i' || ch == 'o' || ch == 'u') {
+            count++;
+        }
+        p++;  // 指针向后移动，指向 next 字符
+    }
+    return count;
+}
+
+int main() {
+    char str[1000];  // 存储输入的字符串（长度限制为1000，可根据需求调整）
+    // 读取一行字符串（包括空格，使用cin.getline避免空格截断）
+    cin.getline(str, sizeof(str));
+
+    // 调用函数统计元音个数并输出结果
+    int vowelCount = countVowels(str);
+    cout << "Number of vowels: " << vowelCount << endl;
+
+    return 0;
+}*/
+#include <iostream>
+#include <iomanip>  // 用于设置输出格式（保留两位小数）
+
+using namespace std;
+
+// 1. 内联函数：计算数字的平方
+inline double square(double x) {
+    return x * x;
+}
+
+// 2. 带默认参数的函数：计算乘幂（默认指数为2，即平方）
+double power(double base, int exponent = 2) {
+    double result = 1.0;
+    // 处理指数为0的情况（任何数的0次幂为1）
+    if (exponent == 0) {
+        return 1.0;
+    }
+    // 处理指数为正的情况（循环相乘exponent次）
+    for (int i = 0; i < exponent; i++) {
+        result *= base;
+    }
+    return result;
+}
+
+// 3. 重载函数：double类型的四则运算
+/*double calc(double a, double b, char op) {
+    switch (op) {
+    case '+': return a + b;
+    case '-': return a - b;
+    case '*': return a * b;
+    case '/':
+        // 处理除数为0的错误
+        if (b == 0.0) {
+            cout << "Error: divide by zero" << endl;
+            return 0.0;  // 除数为0时返回0（无实际意义，仅避免编译警告）
+        }
+        return a / b;
+    default:
+        cout << "Error: invalid operator" << endl;
+        return 0.0;
+    }
+}
+
+// 3. 重载函数：int类型的四则运算（与double版本参数类型不同）
+double calc(int a, int b, char op) {
+    // 调用double版本的calc（自动类型转换），避免代码重复
+    return calc(static_cast<double>(a), static_cast<double>(b), op);
+}
+
+int main() {
+    // 定义变量：支持int和double两种类型的操作数
+    double a, b;
+    char op;
+    // 读取输入（操作数1、操作数2、运算符）
+    cin >> a >> b >> op;
+
+    // 设置输出格式：固定小数位，保留两位小数
+    cout << fixed << setprecision(2);
+
+    // 1. 调用内联函数square，输出平方结果
+    cout << "square(" << a << ") = " << square(a) << endl;
+
+    // 2. 调用带默认参数的函数power（此处显式传入指数3，演示非默认情况）
+    cout << "power(" << a << ",3) = " << power(a, 3) << endl;
+
+    // 3. 调用重载函数calc（根据操作数类型自动匹配int或double版本）
+    // 判断操作数是否为整数（如输入3 5，a=3.0、b=5.0，此时可匹配int版本）
+    if (a == static_cast<int>(a) && b == static_cast<int>(b)) {
+        double result = calc(static_cast<int>(a), static_cast<int>(b), op);
+        // 除数为0时已输出错误信息，无需重复输出结果
+        if (op != '/' || b != 0.0) {
+            cout << static_cast<int>(a) << " " << op << " " << static_cast<int>(b) << " = " << result << endl;
+        }
+    }
+    else {
+        double result = calc(a, b, op);
+        if (op != '/' || b != 0.0) {
+            cout << a << " " << op << " " << b << " = " << result << endl;
+        }
+    }
+
+    return 0;
+}*/
+#include <iostream>
+
+using namespace std;
+
+/**
+ * 引用版swap函数：交换两个整数的值（通过引用直接操作原变量）
+ * @param x: 第一个整数的引用
+ * @param y: 第二个整数的引用
+ */
+void swap(int& x, int& y) {
+    int temp = x;  // 临时变量存储x的原值
+    x = y;         // 将y的值赋给x（直接修改原变量）
+    y = temp;      // 将临时变量的值赋给y（直接修改原变量）
+}
+
+/**
+ * 重载swap函数：通过指针间接交换两个整数的值（与引用版形成重载）
+ * @param x: 指向第一个整数的指针
+ * @param y: 指向第二个整数的指针
+ */
+void swap(int* x, int* y) {
+    int temp = *x;  // 临时变量存储x指针指向的值（原变量值）
+    *x = *y;        // 将y指针指向的值赋给x指针指向的变量（修改原变量）
+    *y = temp;      // 将临时变量的值赋给y指针指向的变量（修改原变量）
+}
+
+int main() {
+    int x, y;
+    // 输入两个整数
+    cin >> x >> y;
+
+    // 输出交换前的结果
+    cout << "Before swap: x=" << x << ", y=" << y << endl;
+
+    // 调用引用版swap函数（直接传入变量名）
+    swap(x, y);
+    // 若需测试指针版swap函数，可替换为：swap(&x, &y);
+
+    // 输出交换后的结果
+    cout << "After swap: x=" << x << ", y=" << y << endl;
+
+    return 0;
+}
